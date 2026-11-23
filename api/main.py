@@ -45,6 +45,7 @@ from api.middleware import (
 from api.routes import alerts as alerts_router
 from api.routes import business as business_router
 from api.routes import cases as cases_router
+from api.routes import dataset as dataset_router
 from api.routes import explainability as explainability_router
 from api.routes import lists as lists_router
 from api.routes import model_ops as model_ops_router
@@ -145,6 +146,9 @@ app.add_middleware(
 
 # Prediction  — /predict, /predict_batch, /predict_compare
 app.include_router(prediction_router.router)
+
+# Dataset ingestion & batch evaluation — /dataset/*
+app.include_router(dataset_router.router)
 
 # Case management  — /cases/*
 app.include_router(cases_router.router)

@@ -1,8 +1,0 @@
-streamlit
-pandas
-requests
-matplotlib
-numpy
-wordcloud
-seaborn
-scikit-learn

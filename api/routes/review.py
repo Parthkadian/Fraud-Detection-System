@@ -26,17 +26,25 @@ router = APIRouter(prefix="/review", tags=["Review Queue"])
 _REVIEW_STATUSES = {"OPEN", "UNDER_REVIEW"}
 
 # Analyst decision values accepted by the PATCH endpoint.
-# APPROVED      → case is closed as legitimate (maps to CLOSED in DB)
-# BLOCKED       → case is closed as confirmed fraud (maps to CONFIRMED_FRAUD in DB)
-# CONFIRMED_FRAUD → direct confirmation of fraud
-# FALSE_POSITIVE  → was flagged incorrectly
-_ANALYST_DECISIONS = {"APPROVED", "BLOCKED", "CONFIRMED_FRAUD", "FALSE_POSITIVE"}
+# APPROVED / APPROVE         → case is closed as legitimate (maps to CLOSED in DB)
+# BLOCKED / BLOCK            → case is closed as confirmed fraud (maps to CONFIRMED_FRAUD in DB)
+# CONFIRMED_FRAUD / CONFIRM_FRAUD → direct confirmation of fraud
+# FALSE_POSITIVE             → was flagged incorrectly
+_ANALYST_DECISIONS = {
+    "APPROVED", "APPROVE", 
+    "BLOCKED", "BLOCK", 
+    "CONFIRMED_FRAUD", "CONFIRM_FRAUD", 
+    "FALSE_POSITIVE"
+}
 
 # Map analyst decision → canonical DB case status
 _DECISION_TO_STATUS: dict[str, str] = {
-    "APPROVED":       "CLOSED",
-    "BLOCKED":        "CONFIRMED_FRAUD",
+    "APPROVED":        "CLOSED",
+    "APPROVE":         "CLOSED",
+    "BLOCKED":         "CONFIRMED_FRAUD",
+    "BLOCK":           "CONFIRMED_FRAUD",
     "CONFIRMED_FRAUD": "CONFIRMED_FRAUD",
+    "CONFIRM_FRAUD":   "CONFIRMED_FRAUD",
     "FALSE_POSITIVE":  "FALSE_POSITIVE",
 }
 
@@ -116,7 +124,8 @@ def submit_review_decision(
         - If analyst_id is provided and the case is unassigned, it is auto-assigned.
     """
     # ── 1. Validate decision value ─────────────────────────────────────────
-    if body.decision not in _ANALYST_DECISIONS:
+    decision_key = body.decision.strip().upper().replace(" ", "_")
+    if decision_key not in _ANALYST_DECISIONS:
         raise HTTPException(
             status_code=422,
             detail={
@@ -130,6 +139,17 @@ def submit_review_decision(
 
     # ── 2. Look up the case ────────────────────────────────────────────────
     case = db.get_case(case_id)
+    if not case and case_id.upper().startswith("CASE-") and case_id[5:].isdigit():
+        try:
+            alias_idx = int(case_id[5:]) - 1
+            queue_cases = db.list_cases(status="OPEN", limit=200) + db.list_cases(status="UNDER_REVIEW", limit=200)
+            queue_cases.sort(key=lambda c: c.get("created_at", ""), reverse=True)
+            if 0 <= alias_idx < len(queue_cases):
+                case = queue_cases[alias_idx]
+                case_id = case["id"]
+        except Exception:
+            pass
+
     if not case:
         raise HTTPException(
             status_code=404,
@@ -159,7 +179,7 @@ def submit_review_decision(
         logger.info(f"Case {case_id} auto-assigned to analyst '{body.analyst_id}'.")
 
     # ── 5. Map analyst decision → DB status and update ─────────────────────
-    new_status = _DECISION_TO_STATUS[body.decision]
+    new_status = _DECISION_TO_STATUS[decision_key]
     db.update_case_status(case_id, new_status)
     logger.info(
         f"Case {case_id} resolved: decision='{body.decision}' "
