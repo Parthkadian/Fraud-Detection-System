@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  ShieldCheck, 
-  ShieldAlert,
   Activity, 
   Zap, 
   FileSearch, 
@@ -98,15 +96,19 @@ export default function App() {
           {/* Sidebar Header / Brand */}
           <div className="sidebar-header">
             <div className="sidebar-brand">
-              <div className="sidebar-logo animate-halo">
-                <ShieldAlert size={24} color="#ffffff" />
+              <div className="sidebar-logo">
+                <img
+                  className="sidebar-logo-image"
+                  src="/fraudshield-logo.png"
+                  alt="FraudShield Logo"
+                />
               </div>
               {!collapsed && (
                 <div style={{ overflow: 'hidden' }}>
-                  <div style={{ 
-                    fontWeight: 900, 
-                    fontSize: '1.05rem', 
-                    letterSpacing: '-0.02em', 
+                  <div style={{
+                    fontWeight: 900,
+                    fontSize: '1.05rem',
+                    letterSpacing: '-0.02em',
                     whiteSpace: 'nowrap',
                     display: 'flex',
                     alignItems: 'center',

@@ -157,14 +157,10 @@ code, pre, .mono {
 /* 5. Pulsing Red Halo */
 @keyframes pulse-halo {
   0%, 100% {
-    opacity: 0.55;
-    transform: scale(0.97);
-    filter: blur(10px);
+    box-shadow: 0 0 14px rgba(255, 0, 60, 0.35);
   }
   50% {
-    opacity: 0.95;
-    transform: scale(1.06);
-    filter: blur(16px);
+    box-shadow: 0 0 24px rgba(255, 0, 60, 0.65);
   }
 }
 .animate-halo {
@@ -373,13 +369,21 @@ code, pre, .mono {
   height: 42px;
   min-width: 42px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #ff003c 0%, #991b1b 100%);
+  background: #09090b;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 25px rgba(255, 0, 60, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 22px rgba(255, 0, 60, 0.45);
+  border: 1px solid rgba(255, 0, 60, 0.35);
   position: relative;
+  overflow: hidden;
+}
+
+.sidebar-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .sidebar-toggle-btn {

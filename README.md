@@ -15,7 +15,8 @@ From raw transactions to ranked fraud insights — with full explainability, dri
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![XGBoost](https://img.shields.io/badge/XGBoost-2.1.1-FF6600?style=flat-square)](https://xgboost.readthedocs.io)
 [![SHAP](https://img.shields.io/badge/SHAP-Explainability-7C3AED?style=flat-square)](https://shap.readthedocs.io)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docker.com)
 [![MLflow](https://img.shields.io/badge/MLflow-Tracking-0194E2?style=flat-square&logo=mlflow&logoColor=white)](https://mlflow.org)
 [![CI](https://img.shields.io/github/actions/workflow/status/Parthkadian/Fraud-Detection-System/ci.yml?branch=main&style=flat-square&label=CI&logo=github)](https://github.com/Parthkadian/Fraud-Detection-System/actions)
@@ -60,7 +61,7 @@ This platform is **fully deployed and publicly accessible** — no setup require
 - [Key Capabilities](#key-capabilities)
 - [ML Pipeline](#ml-pipeline)
 - [API Reference](#api-reference)
-- [Streamlit Dashboard](#streamlit-dashboard)
+- [React Frontend Dashboard](#react-frontend-dashboard)
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [Quick Start](#quick-start)
@@ -118,17 +119,17 @@ Most fraud detection repositories are Jupyter notebooks. This is a **complete, d
 │                                                     └───────────┘  │
 │                                                           │        │
 │   SERVING LAYER                              ┌────────────┘        │
-│   ┌───────────────────┬──────────────────────┼──────────────────┐  │
-│   │  FastAPI REST API │  Celery + Redis       │  Streamlit UI    │  │
-│   │  v2.0             │  Async Workers        │  Dashboard       │  │
-│   │                   │                       │                  │  │
-│   │  POST /predict    │  Non-blocking          │  Single scoring  │  │
-│   │  POST /explain    │  batch scoring         │  Batch upload    │  │
-│   │  POST /batch      │                       │  Drift monitor   │  │
-│   │  GET  /audit      │                       │  Analytics       │  │
-│   │  GET  /health     │                       │  Audit trail     │  │
-│   │  GET  /metrics    │                       │  Business rules  │  │
-│   └───────────────────┴───────────────────────┴──────────────────┘  │
+│   ┌───────────────────┬──────────────────────┬──────────────────┐  │
+│   │  FastAPI REST API │  Celery + Redis      │  React + Vite UI │  │
+│   │  v2.0             │  Async Workers       │  FraudShield Hub │  │
+│   │                   │                      │                  │  │
+│   │  POST /predict    │  Non-blocking        │  Security Overv. │  │
+│   │  POST /explain    │  batch scoring       │  Dataset Studio  │  │
+│   │  POST /batch      │                      │  Live Scorer     │  │
+│   │  GET  /audit      │                      │  Analyst Queue   │  │
+│   │  GET  /health     │                      │  Business Rules  │  │
+│   │  GET  /metrics    │                      │  Model Ops       │  │
+│   └───────────────────┴──────────────────────┴──────────────────┘  │
 │                                                                     │
 │   MONITORING & DATA LAYER                                           │
 │   ┌──────────────┬──────────────────┬──────────────────────────┐   │
@@ -385,24 +386,21 @@ curl -X POST https://fraud-detection-system-production-7510.up.railway.app/expla
 
 ---
 
-## Streamlit Dashboard
+## React Frontend Dashboard
 
-The Streamlit dashboard (`dashboard/app.py`) is a premium dark-mode fraud intelligence workspace.
+The FraudShield Enterprise Defense Hub (`frontend/`) is a dark-mode React 19 + Vite web application that connects to the FastAPI backend via Vite's `/api` proxy.
 
-### Navigation Tabs
+### Navigation Views
 
-| Tab | Description |
-|-----|-------------|
-| 🎯 **Single Scoring** | 30-field transaction form with PCA tooltips, outlier warnings, preset examples. Returns fraud gauge, risk badge, SHAP waterfall |
-| 📁 **Batch CSV** | Drag-drop CSV upload → full batch scoring → 8+ analytics charts + CSV download |
-| 🌊 **Drift Monitor** | Evidently HTML report with per-feature drift scores and dataset-level summary |
-| 🔁 **Async Stream** | Celery task submission + polling interface for non-blocking high-volume scoring |
-| 💬 **NLP Insights** | Word cloud analysis of fraud vs legitimate transaction memo language patterns |
-| 📊 **Model Performance** | Live ROC-AUC, F1, MCC, PR-AUC with all evaluation charts rendered on-demand |
-| 🗂️ **Audit Trail** | Searchable, filterable prediction history — exportable to CSV |
-| 📋 **Business Rules** | Active rules table with trigger counts and last-fired timestamps |
-| 🪪 **Model Card** | Full Google Model Card with intended use, limitations, and ethical considerations |
-| ⚡ **System Health** | Real-time API health, model status, Redis and DB connectivity |
+| View | Description |
+|------|-------------|
+| 📊 **Security Overview** | Real-time risk metrics, threat risk distribution, and live security activity feed |
+| 🧠 **Threat Matrix & Theory** | Interactive threat intelligence matrix and ML detection methodology |
+| 📁 **Dataset Studio** | Batch CSV upload, automated scoring, and dataset analytics |
+| ⚡ **Live Realtime Scorer** | Single-transaction risk scoring with calibrated fraud probability and SHAP insights |
+| 🗂️ **Investigation Queue** | Human analyst review queue for escalated high-risk cases and verdicts |
+| ⚙️ **Business Rules Engine** | Active YAML-configured guardrails and severity thresholds |
+| 🤖 **Model Ops & AI Health** | Model version, performance metrics, and FastAPI service health status |
 
 ### Live Dashboard
 
@@ -411,14 +409,16 @@ The Streamlit dashboard (`dashboard/app.py`) is a premium dark-mode fraud intell
 ### Running Locally
 
 ```bash
-# Ensure API is running first (port 8000)
+# Terminal 1 — Start the FastAPI backend (port 8000)
 uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
 
-# Launch dashboard in a new terminal
-streamlit run dashboard/app.py
+# Terminal 2 — Start the React + Vite frontend (port 3000)
+cd frontend
+npm install
+npm run dev
 ```
 
-Dashboard available at **http://localhost:8501**
+Dashboard available at **http://localhost:3000**
 
 ---
 
@@ -433,7 +433,7 @@ Dashboard available at **http://localhost:8501**
 | **API** | FastAPI | 0.115.0 | REST microservice with OpenAPI docs |
 | **Server** | Uvicorn | 0.30.6 | ASGI server |
 | **Validation** | Pydantic | 2.9.2 | Request/response schema validation |
-| **Dashboard** | Streamlit | 1.38.0 | Interactive fraud analytics UI |
+| **Frontend** | React + Vite | 19.3 + 8.3 | Interactive FraudShield web UI (`frontend/`) |
 | **Async** | Celery + Redis | 5.4.0 + 5.0.8 | Non-blocking batch prediction workers |
 | **Database** | SQLite / PostgreSQL | — | Audit trail and platform data |
 | **Monitoring** | Evidently AI | 0.4.39 | Feature drift detection and reporting |
@@ -472,10 +472,15 @@ fraud-detection-system/
 │       ├── business.py               # /dashboard/summary, /business/*
 │       └── model_ops.py              # /model/version, /model/performance
 │
-├── dashboard/
-│   ├── app.py                        # Streamlit dashboard (3,200+ lines)
-│   ├── dockerfile                    # Dashboard service Dockerfile
-│   └── requirements.txt              # Dashboard-specific dependencies
+├── frontend/                         # React + Vite web dashboard (FraudShield)
+│   ├── public/
+│   │   └── fraudshield-logo.png      # FraudShield sidebar emblem
+│   ├── src/
+│   │   ├── App.jsx                   # Sidebar navigation & API health polling
+│   │   ├── api.js                    # FastAPI client (/api proxy)
+│   │   └── components/               # Overview, Scorer, DatasetStudio, Queue, Rules, ModelOps
+│   ├── package.json
+│   └── vite.config.js                # Dev server (port 3000) + /api -> :8000 proxy
 │
 ├── src/                              # Core ML and business logic
 │   ├── ingestion/
@@ -635,13 +640,18 @@ uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
 - Swagger UI: **http://localhost:8000/docs** (or live at [/docs](https://fraud-detection-system-production-7510.up.railway.app/docs))
 - ReDoc: **http://localhost:8000/redoc**
 
-### 5. Launch the Dashboard
+### 5. Launch the Frontend
+
+Open a second terminal:
 
 ```bash
-streamlit run dashboard/app.py
+cd frontend
+npm install   # first time only
+npm run dev
 ```
 
-- Dashboard: **http://localhost:8501** (or live at [render.com](https://fraud-detection-system-2-4h2c.onrender.com))
+- Frontend UI: **http://localhost:3000** (proxies `/api` requests to `http://127.0.0.1:8000`)
+- Live Demo: [render.com](https://fraud-detection-system-2-4h2c.onrender.com)
 
 ---
 
@@ -772,7 +782,7 @@ Every prediction is accompanied by a SHAP explanation, making every model decisi
 
 ### Per-Prediction SHAP
 
-The `/explain` endpoint uses `shap.TreeExplainer` on the trained XGBoost model and returns the top feature contributions ranked by absolute SHAP value. The Streamlit dashboard renders these as a horizontal waterfall bar chart.
+The `/explain` endpoint uses `shap.TreeExplainer` on the trained XGBoost model and returns the top feature contributions ranked by absolute SHAP value for display in the API response and frontend UI.
 
 ### Model Card
 
@@ -807,7 +817,7 @@ curl -X POST http://localhost:8000/drift_report \
   -d '{"current_data": [ ...transaction dicts... ]}'
 ```
 
-Or upload a CSV in the **🌊 Drift Monitor** tab of the Streamlit dashboard. The HTML report includes:
+Or use the **Dataset Studio** / **Live Realtime Scorer** views in the frontend dashboard. The HTML report includes:
 - Dataset-level drift score and share of drifted features
 - Per-feature drift metrics (Wasserstein distance, chi-square tests)
 - Distribution comparison plots for every feature
@@ -879,7 +889,7 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) for:
 pip install -r requirements.txt
 
 # Format and lint
-ruff check src/ api/ dashboard/ --fix
+ruff check src/ api/ tests/ --fix
 
 # Run tests before submitting a PR
 pytest tests/ -v --cov=src --cov=api
